@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractal Terrain Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Fractal Terrain Studio</h1>
+    <p>Procedural landscape generator with erosion pass and cinematic day-night lighting.</p>
+  </header>
+
+  <main>
+    <section class="panel scene">
+      <h2>Terrain Canvas</h2>
+      <canvas id="terrain" width="920" height="460"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Generator Controls</h2>
+      <label>Roughness
+        <input id="roughness" type="range" min="0" max="100" value="58" />
+      </label>
+      <label>Erosion Passes
+        <input id="erosion" type="range" min="0" max="20" value="8" />
+      </label>
+      <label>Water Level
+        <input id="water" type="range" min="0" max="100" value="42" />
+      </label>
+      <div class="actions">
+        <button id="generate">Generate New World</button>
+        <button id="animate">Toggle Day/Night</button>
+      </div>
+      <article class="stats">
+        <p>Peaks: <strong id="peaks">0</strong></p>
+        <p>Valleys: <strong id="valleys">0</strong></p>
+        <p>Coastline index: <strong id="coast">0</strong></p>
+      </article>
+    </section>
+
+    <section class="panel log">
+      <h2>World Events</h2>
+      <ul id="events"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
